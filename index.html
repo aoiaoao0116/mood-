@@ -258,12 +258,32 @@
             <button type="button" id="btnCopyShortcutUrl" class="secondary-btn">URLテンプレートをコピー</button>
           </div>
           <details class="guide-details">
-            <summary>iOS「ショートカット」設定の目安</summary>
-            <ol class="guide-steps">
-              <li>ショートカットアプリで新規作成し、「ヘルスケアサンプルを検索」で今日の<strong>歩数</strong>と<strong>睡眠</strong>を取得します。</li>
-              <li>「URLを開く」アクションを追加し、上のURLの <code>6.5</code> と <code>4200</code> の部分に取得した変数を入れます。</li>
-              <li>ホーム画面に追加、またはオートメーション（例：毎晩21時）に設定すると便利です。</li>
-            </ol>
+            <summary>iOS「ショートカット」詳細設定手順</summary>
+            <div class="guide-body">
+              <p class="guide-subhead">① 今日の「歩数」を取得</p>
+              <ol class="guide-steps">
+                <li><strong>「ヘルスケアサンプルを検索」</strong>を追加し、タイプを<code>歩数</code>、フィルタを<code>開始日 が 今日</code>、グループ化を<code>日</code>に設定します。</li>
+                <li><strong>「数値を丸める」</strong>で上の値（小数点以下0桁）を丸め、変数 <code>歩数</code> に保存します。</li>
+              </ol>
+
+              <p class="guide-subhead">② 「睡眠時間」を取得（時間に変換）</p>
+              <ol class="guide-steps">
+                <li><strong>「ヘルスケアサンプルを検索」</strong>を追加し、タイプを<code>睡眠</code>にします。</li>
+                <li>フィルタを2つ追加：<code>開始日 が 過去24時間以内</code>、<code>値 が 睡眠</code>（Apple Watch等でステージ記録がある場合は <code>覚醒 ではない</code> かつ <code>就寝時間 ではない</code>）。</li>
+                <li><strong>「統計を計算」</strong>を追加し、上のサンプルの<code>継続時間</code>を<code>合計</code>します。</li>
+                <li><strong>「計算」</strong>で合計を <code>÷ 3600</code>（分単位なら <code>÷ 60</code>）し、<strong>「数値を丸める」</strong>で<code>10分の1</code>（小数第1位）にして変数 <code>睡眠時間</code> に保存します。</li>
+              </ol>
+
+              <p class="guide-subhead">③ URLを開いて自動反映</p>
+              <ol class="guide-steps">
+                <li><strong>「URL」</strong>アクションに上のテンプレートを貼り付け、<code>6.5</code> を <code>[睡眠時間]</code>、<code>4200</code> を <code>[歩数]</code> の変数に置き換えます（日付指定したい場合は <code>&amp;date=YYYY-MM-DD</code> も追加可能）。</li>
+                <li><strong>「URLを開く」</strong>アクションを追加して完成です。</li>
+              </ol>
+
+              <p class="guide-tip">
+                <strong>おすすめの使い方：</strong>作成したショートカットを「ホーム画面に追加」しておくと、1タップで歩数・睡眠が入った状態で波ログが開きます。毎晩決まった時刻に起動するオートメーションにも設定できます（初回のみヘルスケア許可を「常に許可」にしてください）。
+              </p>
+            </div>
           </details>
         </div>
 
