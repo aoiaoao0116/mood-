@@ -1,0 +1,1225 @@
+/* ==========================================================================
+   Material Design 3 (Material You) — Low-Fatigue Sage Tonal Palette
+   ========================================================================== */
+:root {
+  /* M3 Primary / Secondary / Tertiary / Error */
+  --md-sys-color-primary: #3f6651;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #c1ecd1;
+  --md-sys-color-on-primary-container: #002112;
+
+  --md-sys-color-secondary: #4e6356;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #d0e8d7;
+  --md-sys-color-on-secondary-container: #0c1f15;
+
+  --md-sys-color-tertiary: #3d6473;
+  --md-sys-color-tertiary-container: #c0e9fa;
+  --md-sys-color-on-tertiary-container: #001f29;
+
+  --md-sys-color-error: #b34038;
+  --md-sys-color-error-container: #f9dedc;
+  --md-sys-color-on-error-container: #410e0b;
+
+  /* M3 Surface Tonal Hierarchy */
+  --md-sys-color-surface: #f7f9f5;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f1f4ef;
+  --md-sys-color-surface-container: #ebefe9;
+  --md-sys-color-surface-container-high: #e5e9e4;
+  --md-sys-color-surface-container-highest: #dfe4de;
+
+  --md-sys-color-on-surface: #181d19;
+  --md-sys-color-on-surface-variant: #414942;
+  --md-sys-color-outline: #717972;
+  --md-sys-color-outline-variant: #c1c9c0;
+
+  --md-sys-color-inverse-surface: #2d322e;
+  --md-sys-color-inverse-on-surface: #eef2ec;
+
+  /* M3 Elevation & Motion */
+  --md-elevation-1: 0 1px 2px rgba(24, 29, 25, 0.08), 0 1px 3px 1px rgba(24, 29, 25, 0.05);
+  --md-elevation-2: 0 1px 2px rgba(24, 29, 25, 0.10), 0 2px 6px 2px rgba(24, 29, 25, 0.07);
+  --md-elevation-3: 0 4px 8px 3px rgba(24, 29, 25, 0.10), 0 1px 3px rgba(24, 29, 25, 0.12);
+  --md-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Semantic Aliases (for inline SVG compatibility) */
+  --surface: var(--md-sys-color-surface-container-low);
+  --text: var(--md-sys-color-on-surface);
+  --text-faint: var(--md-sys-color-outline);
+  --accent: var(--md-sys-color-primary);
+
+  /* Data Visualization (Muted for Low Fatigue) */
+  --radar-grid: #cdd5cc;
+  --radar-stable-fill: rgba(232, 202, 108, 0.34);
+  --radar-stable-stroke: #c7a542;
+  --radar-line: #c44f4b;
+  --radar-fill: rgba(196, 79, 75, 0.16);
+
+  --line-mood: #4b7294;
+  --line-action: #b86f46;
+  --line-thought: #7a629c;
+  --bar-fill: rgba(78, 99, 86, 0.22);
+
+  --level-low: #5c7fa1;
+  --level-stable: #4c8364;
+  --level-high: #c6764f;
+  --mixed-dot: #c44f4b;
+}
+
+:root[data-theme="dark"] {
+  --md-sys-color-primary: #a5d0b5;
+  --md-sys-color-on-primary: #0f3825;
+  --md-sys-color-primary-container: #274e3a;
+  --md-sys-color-on-primary-container: #c1ecd1;
+
+  --md-sys-color-secondary: #b5ccbc;
+  --md-sys-color-on-secondary: #213529;
+  --md-sys-color-secondary-container: #374b3e;
+  --md-sys-color-on-secondary-container: #d0e8d7;
+
+  --md-sys-color-tertiary: #a5cde0;
+  --md-sys-color-tertiary-container: #244c5b;
+  --md-sys-color-on-tertiary-container: #c0e9fa;
+
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-error-container: #7c2823;
+  --md-sys-color-on-error-container: #f9dedc;
+
+  --md-sys-color-surface: #101511;
+  --md-sys-color-surface-container-lowest: #0b0f0c;
+  --md-sys-color-surface-container-low: #181d19;
+  --md-sys-color-surface-container: #1c211d;
+  --md-sys-color-surface-container-high: #262b27;
+  --md-sys-color-surface-container-highest: #313632;
+
+  --md-sys-color-on-surface: #e0e4de;
+  --md-sys-color-on-surface-variant: #c1c9c0;
+  --md-sys-color-outline: #8b938b;
+  --md-sys-color-outline-variant: #414942;
+
+  --md-sys-color-inverse-surface: #e0e4de;
+  --md-sys-color-inverse-on-surface: #2d322e;
+
+  --md-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.40);
+  --md-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.45);
+  --md-elevation-3: 0 4px 10px 3px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(0, 0, 0, 0.50);
+
+  --radar-grid: #3a423b;
+  --radar-stable-fill: rgba(217, 186, 94, 0.22);
+  --radar-stable-stroke: #bfa14a;
+  --radar-line: #e47b77;
+  --radar-fill: rgba(228, 123, 119, 0.22);
+
+  --line-mood: #83a9cc;
+  --line-action: #de966d;
+  --line-thought: #b198d4;
+  --bar-fill: rgba(181, 204, 188, 0.20);
+
+  --level-low: #7fa3c7;
+  --level-stable: #7eb292;
+  --level-high: #dc926c;
+  --mixed-dot: #e47b77;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.app-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-sys-color-surface);
+}
+
+/* ==========================================================================
+   M3 Top App Bar
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--md-sys-color-surface);
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 10px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--md-sys-color-on-surface);
+}
+
+.date-quick-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* M3 Standard Icon Button */
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s var(--md-motion-standard), transform 0.15s var(--md-motion-standard);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.icon-btn:active:not(:disabled) {
+  background: var(--md-sys-color-surface-container-highest);
+  transform: scale(0.94);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* M3 Segmented Button (昨日・今日) */
+.quick-pills {
+  display: inline-flex;
+  border-radius: 9999px;
+  border: 1px solid var(--md-sys-color-outline);
+  overflow: hidden;
+  background: transparent;
+}
+
+.pill-btn {
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s var(--md-motion-standard), color 0.2s var(--md-motion-standard);
+}
+
+.pill-btn + .pill-btn {
+  border-left: 1px solid var(--md-sys-color-outline);
+}
+
+.pill-btn.is-active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+.selected-date-bar {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.selected-date-label {
+  font-size: 13px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
+/* M3 Badges / Assist Pills */
+.status-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.mixed-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+/* ==========================================================================
+   Main & M3 Filled Cards
+   ========================================================================== */
+.app-main {
+  flex: 1;
+  padding: 8px 16px calc(env(safe-area-inset-bottom, 0px) + 96px);
+}
+
+.view {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.view.is-active {
+  display: flex;
+}
+
+.card {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 24px;
+  padding: 18px 18px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--md-sys-color-on-surface);
+}
+
+.info-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.text-btn {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Radar Chart Card
+   ========================================================================== */
+.radar-card {
+  padding: 12px 16px 14px;
+  background: var(--md-sys-color-surface-container-lowest);
+  box-shadow: var(--md-elevation-1);
+  border-color: transparent;
+}
+
+.radar-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  overflow: visible;
+}
+
+.radar-svg.small {
+  max-width: 230px;
+}
+
+.radar-legend {
+  margin-top: 4px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.swatch-stable {
+  background: var(--radar-stable-fill);
+  border: 1.5px solid var(--radar-stable-stroke);
+}
+
+.swatch-current {
+  background: var(--radar-fill);
+  border: 1.5px solid var(--radar-line);
+}
+
+/* ==========================================================================
+   M3 Sliders
+   ========================================================================== */
+.sliders-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slider-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.slider-value {
+  min-width: 34px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-variant-numeric: tabular-nums;
+}
+
+.axis-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--md-sys-color-surface-container-highest) 0%,
+    var(--md-sys-color-surface-container-highest) 40%,
+    var(--radar-stable-fill) 40%,
+    var(--radar-stable-fill) 60%,
+    var(--md-sys-color-surface-container-highest) 60%,
+    var(--md-sys-color-surface-container-highest) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.axis-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+  border: 3px solid var(--md-sys-color-surface-container-low);
+  box-shadow: var(--md-elevation-2);
+  transition: transform 0.15s var(--md-motion-standard), box-shadow 0.15s var(--md-motion-standard);
+}
+
+.axis-slider:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 8px rgba(63, 102, 81, 0.16);
+}
+
+.axis-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+  border: 3px solid var(--md-sys-color-surface-container-low);
+  box-shadow: var(--md-elevation-2);
+}
+
+.slider-guides {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ==========================================================================
+   M3 Outlined Text Fields (睡眠・歩数・メモ)
+   ========================================================================== */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  padding-left: 2px;
+}
+
+.input-unit-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 12px;
+  padding: 0 12px;
+  transition: border-color 0.2s var(--md-motion-standard), box-shadow 0.2s var(--md-motion-standard);
+}
+
+.input-unit-wrap:focus-within {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+}
+
+.input-unit-wrap input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 11px 4px 11px 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.unit {
+  font-size: 12.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   M3 Filter Chips / Tonal Toggle Buttons (服薬チェック & サインタグ)
+   ========================================================================== */
+.meds-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.med-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border-radius: 16px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--md-motion-standard);
+}
+
+.med-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--md-sys-color-outline);
+  position: relative;
+  transition: all 0.2s var(--md-motion-standard);
+}
+
+.med-toggle.is-checked {
+  background: var(--md-sys-color-secondary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+.med-toggle.is-checked .med-check {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+.med-toggle.is-checked .med-check::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--md-sys-color-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* M3 Filter Chips */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tag-chip {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--md-sys-color-outline);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s var(--md-motion-standard);
+}
+
+.tag-chip.is-selected {
+  background: var(--md-sys-color-secondary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+.tag-chip.is-selected::before {
+  content: "✓ ";
+  font-weight: 700;
+}
+
+.memo-input {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container-lowest);
+  padding: 12px 14px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s var(--md-motion-standard), box-shadow 0.2s var(--md-motion-standard);
+}
+
+.memo-input:focus {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+}
+
+/* ==========================================================================
+   M3 Buttons (Filled / Tonal / Outlined / Text)
+   ========================================================================== */
+.save-bar {
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+  z-index: 10;
+  padding-top: 4px;
+}
+
+.primary-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--md-elevation-3);
+  transition: transform 0.15s var(--md-motion-standard), box-shadow 0.2s var(--md-motion-standard), filter 0.2s;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.05);
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+  box-shadow: var(--md-elevation-1);
+}
+
+.secondary-btn,
+.ghost-btn,
+.danger-ghost-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s var(--md-motion-standard), transform 0.15s var(--md-motion-standard);
+}
+
+/* M3 Filled Tonal Button */
+.secondary-btn {
+  border: none;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.secondary-btn:active {
+  transform: scale(0.99);
+}
+
+/* M3 Outlined Button */
+.ghost-btn {
+  border: 1px solid var(--md-sys-color-outline);
+  background: transparent;
+  color: var(--md-sys-color-primary);
+}
+
+/* M3 Outlined Error Button */
+.danger-ghost-btn {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: transparent;
+  color: var(--md-sys-color-error);
+}
+
+/* ==========================================================================
+   Review View (Trend Chart / Calendar / History)
+   ========================================================================== */
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-header-row .section-title {
+  margin: 0;
+}
+
+.card-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* M3 Segmented Button */
+.segmented-control {
+  display: inline-flex;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 9999px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.segmented-control.full-width {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s var(--md-motion-standard), color 0.2s var(--md-motion-standard);
+}
+
+.seg-btn + .seg-btn {
+  border-left: 1px solid var(--md-sys-color-outline);
+}
+
+.segmented-control.small .seg-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.seg-btn.is-active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.line-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-mood { background: var(--line-mood); }
+.dot-action { background: var(--line-action); }
+.dot-thought { background: var(--line-thought); }
+
+.trend-wrap {
+  width: 100%;
+}
+
+.trend-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.trend-tooltip {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container-high);
+  font-size: 12.5px;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Calendar */
+.calendar-month-label {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 6px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  padding: 2px;
+  cursor: pointer;
+  transition: background-color 0.18s var(--md-motion-standard);
+}
+
+.cal-cell.is-empty {
+  cursor: default;
+}
+
+.cal-cell.is-today {
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+}
+
+.cal-cell.has-record {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.cal-day-num {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cal-dots {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 7px;
+}
+
+.cal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cal-dot.level-low { background: var(--level-low); }
+.cal-dot.level-stable { background: var(--level-stable); }
+.cal-dot.level-high { background: var(--level-high); }
+
+.mixed-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--mixed-dot);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+.calendar-legend {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  font-size: 11.5px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* History List (M3 List Items) */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: none;
+  background: var(--md-sys-color-surface-container-lowest);
+  box-shadow: var(--md-elevation-1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color 0.18s var(--md-motion-standard);
+}
+
+.history-item:active {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-date {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.history-scores {
+  font-size: 12.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-memo {
+  font-size: 12.5px;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px 12px;
+  font-size: 13px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ==========================================================================
+   Settings View
+   ========================================================================== */
+.helper-text {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.code-box {
+  background: var(--md-sys-color-surface-container-highest);
+  border-radius: 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.action-row,
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.data-summary {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 12px;
+}
+
+.guide-details {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.guide-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--md-sys-color-primary);
+}
+
+.guide-steps {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   M3 Navigation Bar (Bottom Nav with Pill Active Indicator)
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 100%;
+  max-width: 520px;
+  z-index: 30;
+  background: var(--md-sys-color-surface-container);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 10px 8px calc(env(safe-area-inset-bottom, 0px) + 10px);
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-indicator {
+  width: 64px;
+  height: 32px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.22s var(--md-motion-standard), color 0.22s var(--md-motion-standard);
+}
+
+.nav-item.is-active {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+}
+
+.nav-item.is-active .nav-indicator {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* ==========================================================================
+   M3 Modal Bottom Sheet
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 28px 28px 0 0;
+  padding: 12px 20px calc(env(safe-area-inset-bottom, 0px) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--md-elevation-3);
+}
+
+.sheet-handle {
+  width: 32px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--md-sys-color-outline);
+  opacity: 0.4;
+  margin: 2px auto 4px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-radar-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.modal-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.detail-label {
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+.detail-val {
+  text-align: right;
+  font-weight: 600;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.detail-memo {
+  background: var(--md-sys-color-surface-container-high);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  white-space: pre-wrap;
+}
+
+/* ==========================================================================
+   M3 Snackbar (Toast)
+   ========================================================================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: calc(100% - 32px);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: var(--md-elevation-3);
+  white-space: nowrap;
+}

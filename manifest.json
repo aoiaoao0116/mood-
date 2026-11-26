@@ -1,0 +1,18 @@
+{
+  "name": "波ログ — 双極性障害 体調記録",
+  "short_name": "波ログ",
+  "description": "気分・行動・思考の3軸で躁鬱の波と混合状態を10秒で記録・可視化する体調管理アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f9f5",
+  "theme_color": "#f7f9f5",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

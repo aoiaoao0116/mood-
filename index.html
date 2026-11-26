@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f9f5" id="themeColorMeta">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="波ログ">
+  <meta name="description" content="双極性障害の波と混合状態を10秒で記録・可視化する体調記録Webアプリ">
+  <title>波ログ — 体調記録</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1 class="brand-title">波ログ</h1>
+        </div>
+        <div id="headerDateControls" class="date-quick-switch" aria-label="記録日の切り替え">
+          <button type="button" id="btnPrevDay" class="icon-btn" aria-label="前の日">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="quick-pills" role="group" aria-label="昨日・今日">
+            <button type="button" id="btnYesterday" class="pill-btn">昨日</button>
+            <button type="button" id="btnToday" class="pill-btn is-active">今日</button>
+          </div>
+          <button type="button" id="btnNextDay" class="icon-btn" aria-label="次の日">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="selectedDateBar" class="selected-date-bar">
+        <span id="selectedDateLabel" class="selected-date-label"></span>
+        <span id="savedStatusBadge" class="status-badge is-hidden">記録済み</span>
+        <span id="mixedLiveBadge" class="mixed-badge is-hidden">混合サイン</span>
+      </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="app-main">
+      <!-- ① 今日の記録画面 -->
+      <section id="view-record" class="view is-active" aria-label="今日の記録">
+        <!-- ショートカット連携通知バナー -->
+        <div id="shortcutBanner" class="info-banner is-hidden" role="status">
+          <span>iOSショートカットから値を反映しました</span>
+          <button type="button" id="btnDismissShortcut" class="text-btn">閉じる</button>
+        </div>
+
+        <!-- 3軸レーダーチャートカード -->
+        <div class="card radar-card">
+          <div class="radar-wrap">
+            <svg id="radarChart" class="radar-svg" viewBox="0 0 320 276" role="img" aria-label="気分・行動・思考の3軸レーダーチャート"></svg>
+          </div>
+          <div class="radar-legend">
+            <span class="legend-item">
+              <span class="legend-swatch swatch-stable"></span>安定ゾーン (4〜6)
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch swatch-current"></span>現在の状態
+            </span>
+          </div>
+        </div>
+
+        <!-- 3軸スライダーカード -->
+        <div class="card sliders-card">
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="sliderMood" class="slider-title">気分</label>
+              <span id="valMood" class="slider-value">5</span>
+            </div>
+            <input type="range" id="sliderMood" min="0" max="10" step="1" value="5" class="axis-slider">
+            <div class="slider-guides">
+              <span>0 どん底・つらい</span>
+              <span>5 ふつう</span>
+              <span>10 万能感・ハイ</span>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="sliderAction" class="slider-title">行動</label>
+              <span id="valAction" class="slider-value">5</span>
+            </div>
+            <input type="range" id="sliderAction" min="0" max="10" step="1" value="5" class="axis-slider">
+            <div class="slider-guides">
+              <span>0 動けない</span>
+              <span>5 ふつう</span>
+              <span>10 動きすぎ・止まらない</span>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="sliderThought" class="slider-title">思考</label>
+              <span id="valThought" class="slider-value">5</span>
+            </div>
+            <input type="range" id="sliderThought" min="0" max="10" step="1" value="5" class="axis-slider">
+            <div class="slider-guides">
+              <span>0 頭が回らない</span>
+              <span>5 ふつう</span>
+              <span>10 次々浮かぶ・空回り</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 睡眠時間・歩数カード -->
+        <div class="card metrics-card">
+          <h2 class="section-title">睡眠・活動</h2>
+          <div class="metrics-grid">
+            <div class="metric-field">
+              <label for="inputSleep" class="field-label">睡眠時間</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="inputSleep" inputmode="decimal" min="0" max="24" step="0.5" placeholder="例: 6.5">
+                <span class="unit">時間</span>
+              </div>
+            </div>
+            <div class="metric-field">
+              <label for="inputSteps" class="field-label">歩数</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="inputSteps" inputmode="numeric" min="0" max="100000" step="100" placeholder="例: 4200">
+                <span class="unit">歩</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 服薬チェックカード -->
+        <div class="card meds-card">
+          <h2 class="section-title">服薬チェック</h2>
+          <div class="meds-grid">
+            <button type="button" class="med-toggle" data-med="morning" aria-pressed="false">
+              <span class="med-check" aria-hidden="true"></span>
+              <span>朝</span>
+            </button>
+            <button type="button" class="med-toggle" data-med="evening" aria-pressed="false">
+              <span class="med-check" aria-hidden="true"></span>
+              <span>夕</span>
+            </button>
+            <button type="button" class="med-toggle" data-med="bedtime" aria-pressed="false">
+              <span class="med-check" aria-hidden="true"></span>
+              <span>就寝前</span>
+            </button>
+            <button type="button" class="med-toggle" data-med="prn" aria-pressed="false">
+              <span class="med-check" aria-hidden="true"></span>
+              <span>頓服</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- サインタグ・一言メモカード -->
+        <div class="card memo-card">
+          <h2 class="section-title">サインタグ・一言メモ（任意）</h2>
+          <div id="tagContainer" class="tag-list" role="group" aria-label="予兆サインタグ"></div>
+          <textarea id="inputMemo" class="memo-input" rows="2" maxlength="300" placeholder="気になったことや出来事を短くメモ..."></textarea>
+        </div>
+
+        <!-- 片手操作用 保存アクションバー -->
+        <div class="save-bar">
+          <button type="button" id="btnSaveRecord" class="primary-btn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="saveBtnLabel">この日の記録を保存</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ② 振り返り画面 -->
+      <section id="view-review" class="view" aria-label="振り返り">
+        <!-- 推移グラフカード -->
+        <div class="card chart-card">
+          <div class="card-header-row">
+            <h2 class="section-title">推移グラフ</h2>
+            <div class="segmented-control" role="group" aria-label="表示期間">
+              <button type="button" class="seg-btn is-active" data-range="7">7日間</button>
+              <button type="button" class="seg-btn" data-range="30">30日間</button>
+            </div>
+          </div>
+
+          <div class="card-sub-row">
+            <div class="chart-legend">
+              <span class="legend-item"><span class="line-dot dot-mood"></span>気分</span>
+              <span class="legend-item"><span class="line-dot dot-action"></span>行動</span>
+              <span class="legend-item"><span class="line-dot dot-thought"></span>思考</span>
+            </div>
+            <div class="segmented-control small" role="group" aria-label="重ね合わせる指標">
+              <button type="button" class="seg-btn is-active" data-bar="sleep">睡眠</button>
+              <button type="button" class="seg-btn" data-bar="steps">歩数</button>
+            </div>
+          </div>
+
+          <div class="trend-wrap">
+            <svg id="trendChart" class="trend-svg" viewBox="0 0 340 200" role="img" aria-label="気分・行動・思考と睡眠または歩数の推移グラフ"></svg>
+          </div>
+          <div id="trendTooltip" class="trend-tooltip is-hidden"></div>
+        </div>
+
+        <!-- カレンダーカード -->
+        <div class="card calendar-card">
+          <div class="card-header-row">
+            <button type="button" id="btnPrevMonth" class="icon-btn" aria-label="前の月">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <h2 id="calendarMonthLabel" class="calendar-month-label"></h2>
+            <button type="button" id="btnNextMonth" class="icon-btn" aria-label="次の月">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+
+          <div class="calendar-legend">
+            <span class="legend-item"><span class="cal-dot level-low"></span>低め (&lt;4)</span>
+            <span class="legend-item"><span class="cal-dot level-stable"></span>安定 (4〜6)</span>
+            <span class="legend-item"><span class="cal-dot level-high"></span>高め (&gt;6)</span>
+            <span class="legend-item"><span class="mixed-dot"></span>混合サイン</span>
+          </div>
+        </div>
+
+        <!-- 最近の記録リスト -->
+        <div class="card history-card">
+          <h2 class="section-title">最近の記録</h2>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- ③ 設定・データ管理画面 -->
+      <section id="view-settings" class="view" aria-label="設定とデータ管理">
+        <!-- 表示テーマ -->
+        <div class="card settings-card">
+          <h2 class="section-title">表示テーマ</h2>
+          <p class="helper-text">目の負担が少ない配色を選べます。</p>
+          <div class="segmented-control full-width" role="group" aria-label="テーマ選択">
+            <button type="button" class="seg-btn" data-theme="auto">端末に合わせる</button>
+            <button type="button" class="seg-btn" data-theme="light">オフホワイト</button>
+            <button type="button" class="seg-btn" data-theme="dark">ダーク</button>
+          </div>
+        </div>
+
+        <!-- ショートカット連携ガイド -->
+        <div class="card settings-card">
+          <h2 class="section-title">iOSショートカット連携</h2>
+          <p class="helper-text">
+            ヘルスケアから取得した「睡眠時間」と「歩数」をURLパラメータに付けてこのアプリを開くと、入力欄に自動反映されます。
+          </p>
+          <div class="code-box">
+            <code id="shortcutUrlSample"></code>
+          </div>
+          <div class="action-row">
+            <button type="button" id="btnCopyShortcutUrl" class="secondary-btn">URLテンプレートをコピー</button>
+          </div>
+          <details class="guide-details">
+            <summary>iOS「ショートカット」設定の目安</summary>
+            <ol class="guide-steps">
+              <li>ショートカットアプリで新規作成し、「ヘルスケアサンプルを検索」で今日の<strong>歩数</strong>と<strong>睡眠</strong>を取得します。</li>
+              <li>「URLを開く」アクションを追加し、上のURLの <code>6.5</code> と <code>4200</code> の部分に取得した変数を入れます。</li>
+              <li>ホーム画面に追加、またはオートメーション（例：毎晩21時）に設定すると便利です。</li>
+            </ol>
+          </details>
+        </div>
+
+        <!-- バックアップ・復元 -->
+        <div class="card settings-card">
+          <h2 class="section-title">データのバックアップと復元</h2>
+          <p class="helper-text">
+            記録はブラウザの <code>localStorage</code> にのみ保存されます。定期的なJSONバックアップをおすすめします。
+          </p>
+          <div class="data-summary" id="dataSummaryText"></div>
+          <div class="action-stack">
+            <button type="button" id="btnExportJson" class="secondary-btn">JSONファイルでエクスポート</button>
+            <button type="button" id="btnImportJson" class="secondary-btn">JSONファイルからインポート</button>
+            <input type="file" id="importFileInput" accept="application/json,.json" class="is-hidden">
+          </div>
+        </div>
+
+        <!-- テスト・初期化 -->
+        <div class="card settings-card">
+          <h2 class="section-title">その他</h2>
+          <div class="action-stack">
+            <button type="button" id="btnLoadSample" class="ghost-btn">デモ用サンプルデータを追加（直近14日）</button>
+            <button type="button" id="btnClearAll" class="danger-ghost-btn">すべての記録を削除</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ボトムナビゲーション (Material 3 Navigation Bar) -->
+    <nav class="bottom-nav" aria-label="メインナビゲーション">
+      <button type="button" class="nav-item is-active" data-view="record">
+        <span class="nav-indicator">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 19 3 19"/></svg>
+        </span>
+        <span class="nav-label">記録</span>
+      </button>
+      <button type="button" class="nav-item" data-view="review">
+        <span class="nav-indicator">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </span>
+        <span class="nav-label">振り返り</span>
+      </button>
+      <button type="button" class="nav-item" data-view="settings">
+        <span class="nav-indicator">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span class="nav-label">設定</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 日別詳細モーダル (Material 3 Bottom Sheet) -->
+  <div id="dayModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalDateTitle">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <h3 id="modalDateTitle" class="modal-title"></h3>
+          <span id="modalMixedBadge" class="mixed-badge is-hidden">混合サインあり</span>
+        </div>
+        <button type="button" id="btnCloseModal" class="icon-btn" aria-label="閉じる">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-radar-wrap">
+          <svg id="modalRadarChart" class="radar-svg small" viewBox="0 0 320 276"></svg>
+        </div>
+        <div id="modalDetails" class="modal-details"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnEditModalDate" class="primary-btn">この日を編集する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
